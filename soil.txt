@@ -1,0 +1,24 @@
+#define SOILPIN A0
+#define LEDPIN D5
+#define DRY_THRESHOLD 750
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LEDPIN, OUTPUT);
+}
+
+void loop() {
+  int moistureValue = analogRead(SOILPIN);
+
+  Serial.print("Soil Moisture Value: ");
+  Serial.println(moistureValue);
+
+  if (moistureValue > DRY_THRESHOLD) {
+    digitalWrite(LEDPIN, HIGH);
+    delay(500);
+    digitalWrite(LEDPIN, LOW);
+    delay(500);
+  } else {
+    digitalWrite(LEDPIN, LOW);
+  }
+}

@@ -1,0 +1,27 @@
+#define IR_PIN D5
+
+int count = 0;
+bool objectDetected = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(IR_PIN, INPUT);
+}
+
+void loop() {
+  int sensorValue = digitalRead(IR_PIN);
+
+  if (sensorValue == LOW && objectDetected == false) {
+    count++;
+    objectDetected = true;
+
+    Serial.print("People Count: ");
+    Serial.println(count);
+
+    delay(500);
+  }
+
+  if (sensorValue == HIGH) {
+    objectDetected = false;
+  }
+}

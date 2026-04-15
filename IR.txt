@@ -1,0 +1,27 @@
+#define IR_PIN D6
+#define LED_PIN D5
+
+void setup()
+{
+  Serial.begin(9600);
+  pinMode(IR_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop()
+{
+  int sensorState = digitalRead(IR_PIN);
+
+  if (sensorState == LOW)
+  {
+    Serial.println("Object Detected");
+    digitalWrite(LED_PIN, HIGH);
+  }
+  else
+  {
+    Serial.println("No Object");
+    digitalWrite(LED_PIN, LOW);
+  }
+
+  delay(300);
+}

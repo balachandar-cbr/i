@@ -1,0 +1,25 @@
+#define soundSensor D2
+#define led D7
+
+int clapCount = 0;
+
+void setup() {
+  pinMode(soundSensor, INPUT);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(soundSensor) == HIGH) {
+    clapCount++;
+    delay(500);
+  }
+
+  if (clapCount == 1) {
+    digitalWrite(led, HIGH);
+  }
+
+  if (clapCount == 2) {
+    digitalWrite(led, LOW);
+    clapCount = 0;
+  }
+}

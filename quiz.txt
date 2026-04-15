@@ -1,0 +1,21 @@
+#define LED_PIN D5
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED_PIN, OUTPUT);
+  Serial.println("Capital of India?");
+}
+
+void loop() {
+  if (Serial.available()) {
+    String ans = Serial.readString();
+
+    if (ans == "delhi\n" || ans == "new delhi\n") {
+      digitalWrite(LED_PIN, HIGH);
+      Serial.println("Correct");
+    } else {
+      digitalWrite(LED_PIN, LOW);
+      Serial.println("Wrong");
+    }
+  }
+}
